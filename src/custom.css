@@ -1,0 +1,243 @@
+/* Theme variables - dark mode by default, light mode via .light-mode class */
+:root {
+  /* Dark theme (default) */
+  --bs-body-bg: rgb(36, 39, 46);
+  --bs-body-color: #e6eef6;
+  --bs-primary: rgb(117, 194, 217);
+  --bs-secondary: #6c757d;
+  --bs-success: #2dd4bf;
+  --bs-info: #66d9ff;
+  --bs-warning: #f59e0b;
+  --bs-danger: #d14d5a;
+  --bs-card-bg: rgb(54, 57, 68);
+  --bs-card-color: #e6eef6;
+  --bs-light: #101420;
+  --bs-dark: #e6eef6;
+  --bs-border-color: rgba(255,255,255,0.04);
+  --bs-form-bg: rgb(54, 57, 68);
+  --bs-placeholder: rgba(230,238,246,0.6);
+  --bs-badge-bg: rgba(78, 168, 255, 0.15);
+  --bs-badge-border: rgba(78, 168, 255, 0.2);
+}
+
+/* Light mode overrides */
+.light-mode {
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #212529;
+  --bs-primary: rgb(60, 163, 219);
+  --bs-secondary: #6c757d;
+  --bs-success: #198754;
+  --bs-info: #0dcaf0;
+  --bs-warning: #ffc107;
+  --bs-danger: #d14d5a;
+  --bs-card-bg: rgb(241, 242, 244);
+  --bs-card-color: #212529;
+  --bs-light: #f8f9fa;
+  --bs-dark: #212529;
+  --bs-border-color: rgba(0,0,0,0.1);
+  --bs-form-bg: rgb(241, 242, 244);
+  --bs-placeholder: rgba(33,37,41,0.6);
+  --bs-badge-bg: rgba(13, 110, 253, 0.1);
+  --bs-badge-border: rgba(13, 110, 253, 0.2);
+}
+
+/* Ensure the body uses the variables for background and color */
+body {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+
+/* Cards and surfaces */
+.card{
+    transition: translate ease-in-out 100ms, box-shadow ease-in-out 100ms;
+    background-color: rgb(54, 57, 68);
+    color: #e6eef6;
+    border-color: rgba(255,255,255,0.04);
+}
+.light-mode .card{
+    transition: translate ease-in-out 100ms, box-shadow ease-in-out 100ms;
+    background-color: rgb(241, 242, 244);
+    color: #212529;
+    border-color: rgba(0,0,0,0.1);
+}
+
+.card:hover,
+.card:focus{
+    translate: 0 -5px;
+    box-shadow: 0 5px 8px 0 rgba(0, 0, 0, .2);
+}
+
+.dropdown-menu,
+.modal-content,
+.offcanvas,
+.toast {
+  background-color: var(--bs-card-bg) !important;
+  color: var(--bs-card-color) !important;
+  border-color: var(--bs-border-color);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-card-bg) !important;
+}
+
+/* Outline danger (Delete) - use custom danger color */
+.btn-outline-danger {
+  color: var(--bs-danger) !important;
+  border-color: var(--bs-danger) !important;
+}
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+  color: #fff !important;
+  background-color: var(--bs-danger) !important;
+  border-color: var(--bs-danger) !important;
+}
+
+/* Links */
+a {
+  color: var(--bs-primary);
+}
+
+/* Form controls */
+.form-control,
+.form-select,
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="file"] {
+  background-color: var(--bs-form-bg) !important;
+  color: var(--bs-body-color) !important;
+  border: 1px solid var(--bs-border-color) !important;
+}
+
+/* File input specific styling */
+input[type="file"]::file-selector-button {
+  background-color: var(--bs-primary);
+  color: var(--bs-card-bg);
+  border: none;
+  padding: 0.375rem 0.75rem;
+  margin-right: 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  opacity: 0.9;
+}
+
+/* Make placeholders slightly muted */
+::placeholder {
+  color: var(--bs-placeholder);
+}
+
+/* Small utility: subtle separators */
+hr {
+  border-top-color: var(--bs-border-color);
+}
+
+/* Tag and Badge styling */
+.badge {
+  background-color: var(--bs-badge-bg) !important;
+  color: var(--bs-primary) !important;
+  border: 1px solid var(--bs-badge-border);
+}
+
+/* ReactSelect theme */
+.select__control,
+.select__menu,
+.select__option {
+  background-color: rgb(241, 242, 244) !important;
+  border-color: var(--bs-border-color) !important;
+}
+
+/* Light mode specific override */
+.light-mode .select__control,
+.light-mode .select__menu,
+.light-mode .select__option {
+  background-color: rgb(241, 242, 244) !important;
+}
+
+/* Dark mode keeps dark background */
+:root:not(.light-mode) .select__control,
+:root:not(.light-mode) .select__menu,
+:root:not(.light-mode) .select__option {
+  background-color: var(--bs-card-bg) !important;
+}
+
+.select__option {
+  background-color: var(--bs-card-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+
+.select__option--is-focused {
+  background-color: rgba(78, 168, 255, 0.1) !important;
+}
+
+.select__option--is-selected {
+  background-color: var(--bs-primary) !important;
+  color: #031226 !important;
+}
+
+.select__multi-value {
+  background-color: rgba(78, 168, 255, 0.15) !important;
+}
+
+.select__multi-value__label {
+  color: var(--bs-primary) !important;
+}
+
+.select__multi-value__remove {
+  color: var(--bs-primary) !important;
+}
+
+.select__multi-value__remove:hover {
+  background-color: rgba(78, 168, 255, 0.25) !important;
+  color: var(--bs-primary) !important;
+}
+
+.select__input-container {
+  color: var(--bs-body-color) !important;
+}
+
+.select__placeholder {
+  color: rgba(230,238,246,0.6) !important;
+}
+
+/* Modal styling for both themes */
+.modal-header {
+  border-bottom-color: rgb(117, 194, 217);
+}
+
+.modal-footer {
+  border-top-color: rgb(117, 194, 217);
+}
+
+/* Modal body background colors */
+.modal-body {
+  background-color: rgb(36, 39, 46) !important;
+}
+
+.light-mode .modal-body {
+  background-color: #ffffff !important;
+}
+
+.logo{
+  color: rgb(117, 194, 217);
+  font-weight: 900;
+  font-size: larger;
+}
+.light-mode .logo{
+  color: rgb(60, 163, 219);
+  font-weight: 900;
+}
+
+/* .dbtn{
+  background-color: rgb(117, 194, 217);
+}
+.light-mode .dbtn{
+  background-color: rgb(60, 163, 219);
+} */
